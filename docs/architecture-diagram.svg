@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" role="img" aria-labelledby="title desc">
+  <title id="title">URL Shortener Service Architecture</title>
+  <desc id="desc">Architecture diagram for the URL shortener service showing client, FastAPI application layer, routers, business logic, ORM models, and SQLite/PostgreSQL persistence.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f6f7fb"/>
+      <stop offset="100%" stop-color="#eef2f7"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#23324a" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#47607a"/>
+    </marker>
+    <style>
+      .title { font: 700 34px 'Avenir Next', 'Segoe UI', Arial, sans-serif; fill: #162334; }
+      .subtitle { font: 400 16px 'Avenir Next', 'Segoe UI', Arial, sans-serif; fill: #5c6b7a; }
+      .section { font: 700 14px 'Avenir Next', 'Segoe UI', Arial, sans-serif; fill: #425466; letter-spacing: 1.5px; }
+      .box-title { font: 700 24px 'Avenir Next', 'Segoe UI', Arial, sans-serif; fill: #162334; }
+      .box-text { font: 400 16px 'Avenir Next', 'Segoe UI', Arial, sans-serif; fill: #516170; }
+      .small { font: 600 14px 'Avenir Next', 'Segoe UI', Arial, sans-serif; fill: #6b7a89; }
+      .edge { stroke: #47607a; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+      .edge-soft { stroke: #7d8ea1; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1600" height="980" fill="url(#bg)"/>
+
+  <text x="90" y="85" class="title">URL Shortener Service Architecture</text>
+  <text x="90" y="118" class="subtitle">Assessment submission overview aligned to the implemented FastAPI, routing, business logic, and persistence layers.</text>
+
+  <text x="90" y="170" class="section">ENTRY</text>
+  <rect x="90" y="195" rx="24" ry="24" width="270" height="120" fill="#fff7ed" stroke="#f0b27a" stroke-width="2" filter="url(#shadow)"/>
+  <text x="225" y="245" text-anchor="middle" class="box-title">Client</text>
+  <text x="225" y="275" text-anchor="middle" class="box-text">Browser, curl, tests,</text>
+  <text x="225" y="298" text-anchor="middle" class="box-text">or API consumer</text>
+
+  <text x="470" y="170" class="section">APPLICATION</text>
+  <rect x="470" y="185" rx="30" ry="30" width="660" height="520" fill="#ffffff" stroke="#d8e1eb" stroke-width="2" filter="url(#shadow)"/>
+
+  <rect x="520" y="220" rx="24" ry="24" width="560" height="110" fill="#e8f1fb" stroke="#8cb3d9" stroke-width="2"/>
+  <text x="800" y="265" text-anchor="middle" class="box-title">FastAPI Application</text>
+  <text x="800" y="292" text-anchor="middle" class="box-text">app/main.py</text>
+  <text x="800" y="315" text-anchor="middle" class="box-text">App wiring, lifespan startup, route registration</text>
+
+  <rect x="520" y="375" rx="22" ry="22" width="245" height="145" fill="#eefaf3" stroke="#8fc6a3" stroke-width="2"/>
+  <text x="642" y="425" text-anchor="middle" class="box-title">URL Router</text>
+  <text x="642" y="452" text-anchor="middle" class="box-text">app/routers/urls.py</text>
+  <text x="642" y="480" text-anchor="middle" class="box-text">shorten, redirect,</text>
+  <text x="642" y="503" text-anchor="middle" class="box-text">metadata, deactivate</text>
+
+  <rect x="835" y="375" rx="22" ry="22" width="245" height="145" fill="#eef7f6" stroke="#87bcb3" stroke-width="2"/>
+  <text x="957" y="425" text-anchor="middle" class="box-title">Analytics Router</text>
+  <text x="957" y="452" text-anchor="middle" class="box-text">app/routers/analytics.py</text>
+  <text x="957" y="480" text-anchor="middle" class="box-text">windowed counts,</text>
+  <text x="957" y="503" text-anchor="middle" class="box-text">recent click events</text>
+
+  <rect x="520" y="560" rx="24" ry="24" width="560" height="110" fill="#f5f1fb" stroke="#a792d1" stroke-width="2"/>
+  <text x="800" y="605" text-anchor="middle" class="box-title">Business Logic</text>
+  <text x="800" y="632" text-anchor="middle" class="box-text">app/crud.py</text>
+  <text x="800" y="655" text-anchor="middle" class="box-text">code generation, lookup rules, click recording, analytics queries</text>
+
+  <text x="1210" y="170" class="section">PERSISTENCE</text>
+  <rect x="1210" y="195" rx="30" ry="30" width="300" height="510" fill="#ffffff" stroke="#d8e1eb" stroke-width="2" filter="url(#shadow)"/>
+
+  <rect x="1260" y="230" rx="22" ry="22" width="200" height="120" fill="#f0f4ff" stroke="#9eb2dc" stroke-width="2"/>
+  <text x="1360" y="275" text-anchor="middle" class="box-title">ORM Models</text>
+  <text x="1360" y="302" text-anchor="middle" class="box-text">app/models.py</text>
+  <text x="1360" y="326" text-anchor="middle" class="box-text">URL + ClickEvent</text>
+
+  <rect x="1260" y="395" rx="22" ry="22" width="200" height="105" fill="#fff8e8" stroke="#dfc27d" stroke-width="2"/>
+  <text x="1360" y="438" text-anchor="middle" class="box-title">SQLite</text>
+  <text x="1360" y="465" text-anchor="middle" class="box-text">default local runtime</text>
+
+  <rect x="1260" y="540" rx="22" ry="22" width="200" height="105" fill="#edf7ff" stroke="#8cb5d6" stroke-width="2"/>
+  <text x="1360" y="583" text-anchor="middle" class="box-title">PostgreSQL</text>
+  <text x="1360" y="610" text-anchor="middle" class="box-text">docker-compose / prod path</text>
+
+  <path class="edge" d="M360 255 H470"/>
+  <path class="edge" d="M800 330 V375"/>
+  <path class="edge" d="M765 447 H835"/>
+  <path class="edge" d="M642 520 V560"/>
+  <path class="edge" d="M957 520 V560"/>
+  <path class="edge" d="M1080 615 H1260"/>
+  <path class="edge-soft" d="M1360 350 V395"/>
+  <path class="edge-soft" d="M1360 350 V540"/>
+
+  <text x="90" y="780" class="section">RUNTIME NOTES</text>
+  <rect x="90" y="805" rx="24" ry="24" width="1420" height="110" fill="#162334" filter="url(#shadow)"/>
+  <text x="130" y="850" class="box-text" fill="#eef4fa">• Thin HTTP layer: routers translate requests/responses and delegate business rules to app/crud.py</text>
+  <text x="130" y="878" class="box-text" fill="#eef4fa">• Scalability-aware design: random short codes, bounded retry on uniqueness races, separate click-event storage, environment-driven DB backend</text>
+  <text x="130" y="906" class="box-text" fill="#eef4fa">• Reviewer-friendly runtime: health endpoint, Docker/Compose support, DB readiness checks, automated pytest coverage, and live HTTP validation</text>
+</svg>
